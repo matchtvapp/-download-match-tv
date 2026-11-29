@@ -46,6 +46,7 @@
       --bg-pill: #1b202c;
       --border: #232938;
       --accent: #3b82f6;
+      --gold: #d4af37;
       --green: #16a34a;
       --green-bg: rgba(22, 163, 74, 0.14);
       --green-border: rgba(34, 197, 94, 0.35);
@@ -81,13 +82,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-box {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
@@ -97,23 +99,65 @@
       object-fit: cover;
       border: 1px solid var(--border);
       background: var(--bg-card);
+      flex-shrink: 0;
     }
 
     .brand-name {
       font-size: 15px;
       font-weight: 800;
       color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-update-btn {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-update-btn:hover {
+      background: var(--bg-card-active);
+      border-color: var(--gold);
+    }
+
+    .update-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      display: none;
+    }
+
+    .update-dot.has-update {
+      display: inline-block;
     }
 
     .home-link {
       color: var(--muted);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 4px;
+      padding: 6px 8px;
       border-radius: 10px;
     }
 
@@ -150,7 +194,7 @@
     }
 
     .live-update-badge {
-      background: #d4af37;
+      background: var(--gold);
       color: #090a0f;
       font-size: 11px;
       font-weight: 800;
@@ -612,15 +656,28 @@
     }
 
     .modal-box {
-      max-width: 92vw;
+      width: 100%;
+      max-width: 460px;
       max-height: 88vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      align-items: stretch;
+      gap: 12px;
     }
 
-    .modal-box img {
+    .modal-box.image-mode {
+      max-width: 92vw;
+      background: transparent;
+      border: none;
+      padding: 0;
+      align-items: center;
+    }
+
+    .modal-box.image-mode img {
       max-width: 100%;
       max-height: 76vh;
       border-radius: 14px;
@@ -635,7 +692,8 @@
       justify-content: space-between;
       gap: 12px;
       color: #ffffff;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .modal-close {
@@ -646,6 +704,64 @@
       padding: 6px 14px;
       font-weight: 800;
       cursor: pointer;
+      font-size: 12px;
+    }
+
+    .update-detail-card {
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .update-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .update-ver-tag {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: #fde68a;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .update-detail-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .update-detail-body {
+      font-size: 13px;
+      color: #e5e7eb;
+      white-space: pre-line;
+    }
+
+    .modal-dl-link {
+      width: 100%;
+      background: var(--gold);
+      color: #090a0f;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .modal-dl-link.visible {
+      display: block;
     }
   </style>
 </head>
@@ -655,14 +771,21 @@
       <img class="brand-icon" src="4.jpg" alt="أيقونة تطبيق Match Tv" onerror="this.style.display='none'" />
       <span class="brand-name">Match Tv</span>
     </div>
-    <a class="home-link" href="#top">
-      <span>الصفحة الرئيسية</span>
-      <span>←</span>
-    </a>
+
+    <div class="top-actions">
+      <button type="button" class="top-update-btn" id="topLatestUpdateBtn" title="عرض آخر تحديث">
+        <span>🔔 آخر تحديث</span>
+        <span class="update-dot" id="topUpdateDot"></span>
+      </button>
+
+      <a class="home-link" href="#top">
+        <span>الرئيسية</span>
+        <span>←</span>
+      </a>
+    </div>
   </header>
 
   <main class="wrap" id="top">
-    <!-- بانر التحديثات القادمة من التطبيق -->
     <section class="live-update-banner" id="liveUpdateBanner" aria-live="polite">
       <div class="live-update-top">
         <span class="live-update-title" id="liveUpdateTitle">تحديث جديد</span>
@@ -817,8 +940,32 @@
     </a>
   </main>
 
+  <!-- نافذة عرض آخر تحديث من الشريط العلوي -->
+  <div class="modal-backdrop" id="updateModal" aria-hidden="true">
+    <div class="modal-box" id="updateModalBox">
+      <div class="modal-bar">
+        <span>🔔 تفاصيل آخر تحديث</span>
+        <button type="button" class="modal-close" id="closeUpdateModalBtn">إغلاق ✕</button>
+      </div>
+
+      <div class="update-detail-card">
+        <div class="update-meta-row">
+          <span class="update-ver-tag" id="modalUpdateVer">v1.0</span>
+          <span id="modalUpdateTime">لا يوجد وقت مسجل</span>
+        </div>
+        <div class="update-detail-title" id="modalUpdateTitle">لا توجد تحديثات جديدة حالياً</div>
+        <div class="update-detail-body" id="modalUpdateBody">سيظهر هنا أحدث تحديث يتم إرساله من تطبيق الإدارة.</div>
+      </div>
+
+      <a class="modal-dl-link" id="modalUpdateLink" href="#" target="_blank" rel="noopener noreferrer">
+        ⬇ فتح رابط التحديث / التحميل
+      </a>
+    </div>
+  </div>
+
+  <!-- نافذة تكبير لقطات الشاشة -->
   <div class="modal-backdrop" id="shotModal" aria-hidden="true">
-    <div class="modal-box">
+    <div class="modal-box image-mode">
       <div class="modal-bar">
         <span id="modalCaption">لقطة شاشة</span>
         <button type="button" class="modal-close" id="closeModalBtn">إغلاق ✕</button>
@@ -830,10 +977,23 @@
   <script>
     (function () {
       const DEFAULT_APK_URL = "https://www.mediafire.com/file/qscihgtj2j1b133/%25F0%259D%2591%2580%25F0%259D%2591%258E%25F0%259D%2591%25A1%25F0%259D%2591%2590%25E2%2584%258E_%25F0%259D%2591%2587%25F0%259D%2591%25A3.apk/file";
-      const SITE_UPDATES_URL = "https://ossams-3e8fe-default-rtdb.firebaseio.com/site_updates.json";
-      const APK_LINK_URL = "https://ossams-3e8fe-default-rtdb.firebaseio.com/tv_apk_link.json";
+      const DB_ROOT_URL = "https://wibapp-3d51e-default-rtdb.firebaseio.com";
+      const SITE_UPDATES_URL = DB_ROOT_URL + "/site_updates.json";
+      const APK_LINK_URL = DB_ROOT_URL + "/tv_apk_link.json";
 
       let activeApkUrl = DEFAULT_APK_URL;
+      let latestUpdateData = null;
+
+      const topLatestUpdateBtn = document.getElementById("topLatestUpdateBtn");
+      const topUpdateDot = document.getElementById("topUpdateDot");
+
+      const updateModal = document.getElementById("updateModal");
+      const closeUpdateModalBtn = document.getElementById("closeUpdateModalBtn");
+      const modalUpdateVer = document.getElementById("modalUpdateVer");
+      const modalUpdateTime = document.getElementById("modalUpdateTime");
+      const modalUpdateTitle = document.getElementById("modalUpdateTitle");
+      const modalUpdateBody = document.getElementById("modalUpdateBody");
+      const modalUpdateLink = document.getElementById("modalUpdateLink");
 
       const liveUpdateBanner = document.getElementById("liveUpdateBanner");
       const liveUpdateTitle = document.getElementById("liveUpdateTitle");
@@ -856,6 +1016,23 @@
       const modalImg = document.getElementById("modalImg");
       const modalCaption = document.getElementById("modalCaption");
       const closeModalBtn = document.getElementById("closeModalBtn");
+
+      function formatTimestamp(ts) {
+        if (!ts) return "مباشر";
+        try {
+          const d = new Date(Number(ts));
+          if (isNaN(d.getTime())) return String(ts);
+          return d.toLocaleString("ar", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (_) {
+          return String(ts);
+        }
+      }
 
       function applyApkConfig(newUrl, versionStr, titleStr, noteStr) {
         if (newUrl && /^https?:\/\//i.test(newUrl.trim())) {
@@ -882,6 +1059,8 @@
 
       function renderSiteUpdate(data) {
         if (!data || typeof data !== "object") return;
+        latestUpdateData = data;
+
         const title = (data.title || "").trim();
         const message = (data.message || "").trim();
         const version = (data.version || "").trim();
@@ -891,13 +1070,56 @@
           applyApkConfig(url || activeApkUrl, version, "", "");
         }
 
-        if (title || message) {
+        if (title || message || version || url) {
+          topUpdateDot.classList.add("has-update");
           liveUpdateTitle.textContent = title || "تحديث جديد";
           liveUpdateBadge.textContent = version || "مباشر";
           liveUpdateMsg.textContent = message || "تم نشر تحديث جديد عبر التطبيق.";
           liveUpdateBanner.classList.add("visible");
         }
       }
+
+      function openLatestUpdateModal() {
+        if (latestUpdateData && typeof latestUpdateData === "object") {
+          const title = (latestUpdateData.title || "تحديث جديد").trim();
+          const msg = (latestUpdateData.message || "لا توجد تفاصيل إضافية لهذا التحديث.").trim();
+          const ver = (latestUpdateData.version || "جديد").trim();
+          const link = (latestUpdateData.url || activeApkUrl || "").trim();
+          const timeText = formatTimestamp(latestUpdateData.updated_at);
+
+          modalUpdateVer.textContent = ver;
+          modalUpdateTime.textContent = timeText;
+          modalUpdateTitle.textContent = title;
+          modalUpdateBody.textContent = msg;
+
+          if (/^https?:\/\//i.test(link)) {
+            modalUpdateLink.href = link;
+            modalUpdateLink.classList.add("visible");
+          } else {
+            modalUpdateLink.classList.remove("visible");
+          }
+        } else {
+          modalUpdateVer.textContent = appVersionText.textContent || "v1.0";
+          modalUpdateTime.textContent = "الوضع الحالي";
+          modalUpdateTitle.textContent = "لا توجد تحديثات مرسلة بعد";
+          modalUpdateBody.textContent = "عند إرسال أي تحديث من تطبيق الإدارة سيظهر هنا فوراً.";
+          modalUpdateLink.classList.remove("visible");
+        }
+
+        updateModal.classList.add("open");
+        updateModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeLatestUpdateModal() {
+        updateModal.classList.remove("open");
+        updateModal.setAttribute("aria-hidden", "true");
+      }
+
+      topLatestUpdateBtn.addEventListener("click", openLatestUpdateModal);
+      closeUpdateModalBtn.addEventListener("click", closeLatestUpdateModal);
+      updateModal.addEventListener("click", function (ev) {
+        if (ev.target === updateModal) closeLatestUpdateModal();
+      });
 
       applyApkConfig(DEFAULT_APK_URL, "", "", "");
 
