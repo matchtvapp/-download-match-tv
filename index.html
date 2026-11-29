@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match Tv — تحميل التطبيق</title>
+  <style>
+    :root {
+      --bg-page: #050608;
+      --bg-card: #12151d;
+      --bg-card-active: #171b26;
+      --bg-pill: #1b202c;
+      --border: #232938;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.14);
+      --green-border: rgba(34, 197, 94, 0.35);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    /* شريط التنقل العلوي */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 10, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .home-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .home-link:hover {
+      background: var(--bg-card);
+      color: #ffffff;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    /* بطاقة الهوية العلوية */
+    .app-summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .summary-text h1 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .summary-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dot {
+      color: #22c55e;
+      font-size: 14px;
+    }
+
+    .summary-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .summary-icon-wrap svg {
+      width: 36px;
+      height: 36px;
+      display: none;
+    }
+
+    /* القسم الرئيسي للتحميل */
+    .hero-center {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hero-center h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-center p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 18px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-active);
+    }
+
+    /* عناوين الخطوات المرقمة */
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-heading h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* بطاقات اختيار النسخة */
+    .versions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .version-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .version-card:hover {
+      background: var(--bg-card-active);
+    }
+
+    .version-card.selected {
+      background: var(--bg-card-active);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+    }
+
+    .check-circle {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid #4b5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 12px;
+      background: transparent;
+    }
+
+    .version-card.selected .check-circle {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .version-badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .version-badge-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .version-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .version-pill {
+      display: inline-block;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* بطاقة رابط التحميل */
+    .dl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .dl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dl-info-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .dl-info-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .dl-square-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #090b10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .btn-primary-dl {
+      width: 100%;
+      background: #ffffff;
+      color: #090b10;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary-dl:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .notice-green {
+      margin-top: 12px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #86efac;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* لقطات الشاشة داخل القسم */
+    .shots-strip {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .shot-thumb {
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .shot-thumb:hover {
+      border-color: var(--accent);
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .shot-thumb.wide img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .shot-label {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* خطوات التثبيت */
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .guide-text h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .guide-text p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .guide-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .safety-box {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .safety-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .back-bottom {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .back-bottom:hover {
+      color: #ffffff;
+    }
+
+    /* نافذة تكبير لقطات الشاشة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0d1017;
+    }
+
+    .modal-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .modal-close {
+      background: #ffffff;
+      color: #090b10;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand-box">
+      <img class="brand-icon" src="4.jpg" alt="Match Tv" onerror="this.style.display='none'" />
+      <span class="brand-name">Match Tv</span>
+    </div>
+    <a class="home-link" href="#top">
+      <span>الصفحة الرئيسية</span>
+      <span>←</span>
+    </a>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- بطاقة ملخص التطبيق -->
+    <section class="app-summary-card">
+      <div class="summary-text">
+        <h1>Match Tv APK</h1>
+        <div class="summary-meta">
+          <span>v1.0</span>
+          <span class="dot">•</span>
+          <span>مجاني</span>
+          <span class="dot">•</span>
+          <span>Android (7.01 MB)</span>
+        </div>
+      </div>
+
+      <div class="summary-icon-wrap" title="Match Tv">
+        <img id="mainIconImg" src="4.jpg" alt="أيقونة Match Tv" />
+        <svg id="mainIconSvg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="9" width="40" height="28" rx="8" stroke="#3B82F6" stroke-width="3" fill="#12151D"/>
+          <polygon points="20,17 31,23 20,29" fill="#FFFFFF"/>
+          <path d="M16 42H32" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- العنوان الرئيسي وأزرار المزايا -->
+    <section class="hero-center">
+      <h2>حمّل ماتش تي في في ثوانٍ</h2>
+      <p>اختر النسخة التي تريدها، حمّل الملف، وشاهد القنوات الرياضية والمتنوعة بسهولة.</p>
+
+      <div class="chips-row">
+        <span class="chip">✓ آمن 100%</span>
+        <span class="chip">⚡ إشعارات فورية</span>
+      </div>
+
+      <div class="chips-row">
+        <a class="chip chip-btn" href="#download-section">⚡ تحميل مباشر</a>
+      </div>
+    </section>
+
+    <!-- 1. اختر النسخة -->
+    <div class="step-heading">
+      <span class="step-num">1</span>
+      <h3>اختر النسخة</h3>
+    </div>
+
+    <div class="versions-grid" id="versionsGrid">
+      <div class="version-card selected" data-label="Match Tv v1.0 — النسخة الكاملة" data-file="Match Tv.apk" data-note="تحميل مباشر • آمن • سريع (7.01 MB)">
+        <span class="check-circle">✓</span>
+        <div class="version-badge-icon">
+          <img src="4.jpg" alt="النسخة الكاملة" onerror="this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:12px;color:#fff&quot;>TV</span>'" />
+        </div>
+        <div class="version-title">النسخة الكاملة</div>
+        <span class="version-pill">v1.0 • مشغّل مدمج</span>
+      </div>
+
+      <div class="version-card" data-label="Match Tv v1.0 Lite — نسخة سريعة" data-file="Match Tv.apk" data-note="ملف تثبيت مباشر • يدعم جميع الأقسام">
+        <span class="check-circle">✓</span>
+        <div class="version-badge-icon">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="14" stroke="#60A5FA" stroke-width="2.5"/>
+            <polygon points="15,12 25,18 15,24" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="version-title">النسخة الخفيفة</div>
+        <span class="version-pill">v1.0 • سريع ومباشر</span>
+      </div>
+    </div>
+
+    <!-- 2. روابط التحميل ولقطات الشاشة -->
+    <div class="step-heading" id="download-section">
+      <span class="step-num">2</span>
+      <h3>روابط التحميل</h3>
+    </div>
+
+    <div class="dl-card">
+      <div class="dl-top">
+        <div>
+          <div class="dl-info-title" id="selectedFileTitle">Match Tv v1.0 — النسخة الكاملة</div>
+          <div class="dl-info-sub" id="selectedFileSub">تحميل مباشر • آمن • سريع (7.01 MB)</div>
+        </div>
+        <a class="dl-square-btn" id="quickDlSquare" href="Match Tv.apk" download="Match Tv.apk" title="تنزيل الملف">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+      </div>
+
+      <a class="btn-primary-dl" id="mainDownloadBtn" href="Match Tv.apk" download="Match Tv.apk">
+        <span>⬇</span>
+        <span>تحميل</span>
+      </a>
+
+      <div class="notice-green">
+        <span>✓</span>
+        <span>المشغّل مدمج داخل التطبيق. التطبيق يعمل مباشرة بعد التثبيت.</span>
+      </div>
+
+      <!-- لقطات الشاشة من نفس المجلد -->
+      <div class="shots-strip" id="shotsStrip"></div>
+    </div>
+
+    <!-- 3. كيفية التثبيت -->
+    <div class="step-heading">
+      <span class="step-num">3</span>
+      <h3>كيفية التثبيت</h3>
+    </div>
+
+    <div class="steps-stack">
+      <div class="guide-card">
+        <div class="guide-text">
+          <h4>حمّل ملف APK</h4>
+          <p>اضغط على زر التحميل أعلاه وانتظر اكتمال تنزيل الملف.</p>
+        </div>
+        <span class="guide-badge">1</span>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-text">
+          <h4>فعّل "مصادر غير معروفة"</h4>
+          <p>افتح الإعدادات ← الأمان أو التطبيقات ← فعّل تثبيت التطبيقات من مصادر غير معروفة.</p>
+        </div>
+        <span class="guide-badge">2</span>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-text">
+          <h4>افتح ملف APK وثبّته</h4>
+          <p>اذهب إلى مجلد التنزيلات وافتح الملف، ثم اضغط "تثبيت".</p>
+        </div>
+        <span class="guide-badge">3</span>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-text">
+          <h4>افتح التطبيق واستمتع 🎉</h4>
+          <p>التطبيق جاهز للاستخدام الفوري. استمتع بالمشاهدة وتصفح القنوات.</p>
+        </div>
+        <span class="guide-badge">4</span>
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <span class="safety-dot">i</span>
+      <span>إذا ظهرت رسالة "التطبيق قد يكون ضاراً" اضغط تثبيت على أي حال — الملف من إصدارك مباشرة.</span>
+    </div>
+
+    <a class="back-bottom" href="#top">
+      <span>←</span>
+      <span>العودة للصفحة الرئيسية</span>
+    </a>
+  </main>
+
+  <!-- نافذة تكبير لقطة الشاشة -->
+  <div class="modal-backdrop" id="shotModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span id="modalCaption">لقطة شاشة</span>
+        <button type="button" class="modal-close" id="closeModalBtn">إغلاق ✕</button>
+      </div>
+      <img id="modalImg" src="" alt="لقطة شاشة مكبرة" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mainIconImg = document.getElementById("mainIconImg");
+      const mainIconSvg = document.getElementById("mainIconSvg");
+      const versionCards = document.querySelectorAll(".version-card");
+      const selectedFileTitle = document.getElementById("selectedFileTitle");
+      const selectedFileSub = document.getElementById("selectedFileSub");
+      const mainDownloadBtn = document.getElementById("mainDownloadBtn");
+      const quickDlSquare = document.getElementById("quickDlSquare");
+      const shotsStrip = document.getElementById("shotsStrip");
+      const shotModal = document.getElementById("shotModal");
+      const modalImg = document.getElementById("modalImg");
+      const modalCaption = document.getElementById("modalCaption");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      mainIconImg.addEventListener("error", function () {
+        mainIconImg.style.display = "none";
+        mainIconSvg.style.display = "block";
+      });
+
+      versionCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          versionCards.forEach(function (c) {
+            c.classList.remove("selected");
+          });
+          card.classList.add("selected");
+
+          const label = card.getAttribute("data-label");
+          const file = card.getAttribute("data-file");
+          const note = card.getAttribute("data-note");
+
+          selectedFileTitle.textContent = label;
+          selectedFileSub.textContent = note;
+          mainDownloadBtn.href = file;
+          mainDownloadBtn.setAttribute("download", file);
+          quickDlSquare.href = file;
+          quickDlSquare.setAttribute("download", file);
+        });
+      });
+
+      const shots = [
+        { file: "1.png", name: "لقطة 1", wide: false },
+        { file: "2.png", name: "لقطة 2", wide: false },
+        { file: "3.png", name: "لقطة 3", wide: false },
+        { file: "4.png", name: "لقطة 4", wide: true }
+      ];
+
+      shots.forEach(function (s) {
+        const box = document.createElement("div");
+        box.className = "shot-thumb" + (s.wide ? " wide" : "");
+
+        const img = document.createElement("img");
+        img.src = s.file;
+        img.alt = s.name;
+        img.loading = "lazy";
+
+        const lbl = document.createElement("div");
+        lbl.className = "shot-label";
+        lbl.textContent = s.name;
+
+        img.addEventListener("error", function () {
+          box.style.display = "none";
+        });
+
+        box.appendChild(img);
+        box.appendChild(lbl);
+
+        box.addEventListener("click", function () {
+          modalImg.src = s.file;
+          modalCaption.textContent = s.name + " (" + s.file + ")";
+          shotModal.classList.add("open");
+          shotModal.setAttribute("aria-hidden", "false");
+        });
+
+        shotsStrip.appendChild(box);
+      });
+
+      function hideModal() {
+        shotModal.classList.remove("open");
+        shotModal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
+      }
+
+      closeModalBtn.addEventListener("click", hideModal);
+      shotModal.addEventListener("click", function (ev) {
+        if (ev.target === shotModal) hideModal();
+      });
+    })();
+  </script>
+</body>
+</html>
